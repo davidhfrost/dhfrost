@@ -32,7 +32,7 @@ Codified so they don't get diluted by accident:
 - [Biome 2](https://biomejs.dev) for lint and format
 - [Satori](https://github.com/vercel/satori) + resvg for build-time OG image generation
 - Cloudflare Pages (static deploy via Git integration); DNS and Pages project codified in [OpenTofu](https://opentofu.org) under `infra/`
-- pnpm 10 / Node 22
+- pnpm 10 / Node 22.23.4+
 
 ## Local dev
 
