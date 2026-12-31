@@ -3,14 +3,11 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# Astro refuses to build on older Node 22 releases. Use the newest one nvm has
-# for .nvmrc, since a long-lived shell can still have an older one on its PATH.
+# Astro refuses to build on older Node 22 releases. Put the newest one nvm has
+# for .nvmrc first on PATH, since a long-lived shell can still have an older one.
 if [ -s "${NVM_DIR:-$HOME/.nvm}/nvm.sh" ]; then
-  set +eu
-  # shellcheck disable=SC1091
-  . "${NVM_DIR:-$HOME/.nvm}/nvm.sh" --no-use
-  nvm use --silent
-  set -eu
+  node_bin="$(set +eu; . "${NVM_DIR:-$HOME/.nvm}/nvm.sh" --no-use; nvm which --silent)"
+  [ -x "$node_bin" ] && export PATH="$(dirname "$node_bin"):$PATH"
 fi
 
 pnpm lint
